@@ -1,0 +1,33 @@
+name: Release a Ghostty update
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - gradle/libs.versions.toml
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Start a release if the version of libghostty-vt changed
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version() { sed -n 's/^ghosttyVt = "\(.*\)"$/\1/p'; }
+          old=$(git show "$BEFORE:gradle/libs.versions.toml" | version)
+          new=$(version < gradle/libs.versions.toml)
+          if [ -z "$new" ]; then echo "The version catalog names no ghosttyVt version"; exit 1; fi
+          if [ "$old" = "$new" ]; then echo "libghostty-vt stays at $new"; exit 0; fi
+          echo "libghostty-vt changed from $old to $new"
+          gh workflow run publish_release.yml --ref master
