@@ -114,7 +114,7 @@ private class IosNativeTerminal(
     check(length >= IMAGE_HEADER_SIZE) { "Could not read the terminal image" }
     val data = checkNotNull(gvt_terminal_output(terminal)) { "Could not read the terminal image" }
     val header = PointerFrameBytes(data)
-    val generation = (header.i32(IMAGE_GENERATION_HIGH_OFFSET).toLong() shl WORD_BITS) or
+    val generation = header.i32(IMAGE_GENERATION_HIGH_OFFSET).toLong() shl WORD_BITS or
       (header.i32(0).toLong() and LOW_WORD_MASK)
     return GhosttyVtImage(
       generation = generation,

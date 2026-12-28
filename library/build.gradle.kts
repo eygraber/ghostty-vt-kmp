@@ -1,3 +1,4 @@
+import com.android.SdkConstants
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.tasks.CInteropProcess
@@ -107,4 +108,12 @@ androidComponents {
 tasks.withType<CInteropProcess>().configureEach {
   dependsOn(libraryNatives.xcframework, libraryNatives.wuffs)
   inputs.dir(libraryNatives.sources).withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
+// CI installs this version, because the Android Gradle plugin installs the NDK only for its own native builds.
+tasks.register("printNdkVersion") {
+  val version = SdkConstants.NDK_DEFAULT_VERSION
+  doLast {
+    println(version)
+  }
 }
