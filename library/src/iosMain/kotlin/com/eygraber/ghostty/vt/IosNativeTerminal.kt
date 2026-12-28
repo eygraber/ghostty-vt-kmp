@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalForeignApi::class)
+
 package com.eygraber.ghostty.vt
 
 import com.eygraber.ghostty.vt.cinterop.GvtTerminal
@@ -41,6 +43,7 @@ import com.eygraber.ghostty.vt.cinterop.gvt_terminal_take_replies
 import com.eygraber.ghostty.vt.cinterop.gvt_terminal_track_continuation
 import com.eygraber.ghostty.vt.cinterop.gvt_terminal_write
 import kotlinx.cinterop.CPointer
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.UByteVar
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.convert
