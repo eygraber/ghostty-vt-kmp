@@ -29,7 +29,7 @@ internal fun GhosttyVtTerminal.restoreAll(
     var end = minOf(start + pieceSize, snapshot.bytes.size)
     if(start < snapshot.readyEnd && end > snapshot.readyEnd) end = snapshot.readyEnd
     result = restore(
-      piece = snapshot.bytes.copyOfRange(start, end),
+      piece = snapshot.bytes.copyOfRange(fromIndex = start, toIndex = end),
       isReadyEnd = end == snapshot.readyEnd,
       isLast = end == snapshot.bytes.size,
     )
