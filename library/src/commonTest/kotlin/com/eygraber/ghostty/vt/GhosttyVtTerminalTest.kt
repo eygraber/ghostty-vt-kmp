@@ -168,7 +168,7 @@ class GhosttyVtTerminalTest {
       terminal.write(scrollback(lines = 100))
 
       terminal.setSearch("line 4")
-      while(!terminal.searchStep()) Unit
+      generateSequence(terminal::searchStep).first { isComplete -> isComplete }
 
       assertEquals(11, terminal.readFrame().matchCount)
       assertTrue(terminal.searchNext())
