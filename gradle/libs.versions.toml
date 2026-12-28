@@ -1,0 +1,47 @@
+[versions]
+agp = "9.5.3"
+
+android-sdk-compile = "36"
+android-sdk-target = "36"
+android-sdk-min = "29"
+
+conventions = "0.0.107"
+
+detekt = "2.0.0-alpha.8"
+
+dokka = "2.3.1"
+
+# A new version starts a release of this library. It also picks the version of Zig.
+# noinspection UnusedVersionCatalogEntry
+ghosttyVt = "1.1.0"
+
+kotlin = "2.5.0"
+
+ktlint = "1.8.0"
+ktlintCustomRules = "0.1.1"
+
+publish = "0.37.0"
+
+[plugins]
+conventions = { id = "com.eygraber.conventions", version.ref = "conventions" }
+
+[libraries]
+buildscript-android = { module = "com.android.tools.build:gradle", version.ref = "agp" }
+buildscript-androidCacheFix = { module = "gradle.plugin.org.gradle.android:android-cache-fix-gradle-plugin", version = "3.0.3" }
+buildscript-bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version = "1.82" }
+buildscript-detekt = { module = "dev.detekt:detekt-gradle-plugin", version.ref = "detekt" }
+buildscript-dokka = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version.ref = "dokka" }
+buildscript-kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
+buildscript-publish = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "publish" }
+
+# just here so renovate picks it up
+# noinspection UnusedVersionCatalogEntry
+ktlint = { module = "com.pinterest.ktlint:ktlint-bom", version.ref = "ktlint" }
+
+# just here so renovate picks it up
+# noinspection UnusedVersionCatalogEntry
+ktlintCustomRules = { module = "com.eygraber.ktlint.rules:ktlint-rules", version.ref = "ktlintCustomRules" }
+
+test-androidx-runner = "androidx.test:runner:1.7.0"
+test-kotlin = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+test-kotlin-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }

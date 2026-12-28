@@ -1,0 +1,83 @@
+{
+  "extends": [
+    "config:recommended"
+  ],
+  "enabledManagers": [
+    "gradle",
+    "gradle-wrapper",
+    "github-actions",
+    "custom.regex"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "prHourlyLimit": 3,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "libghostty-vt",
+      "managerFilePatterns": [
+        "/^gradle/libs\\.versions\\.toml$/"
+      ],
+      "matchStrings": [
+        "ghosttyVt = \"(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "libghostty-vt",
+      "packageNameTemplate": "ghostty-org/ghostty",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^vt-(?<version>\\d+\\.\\d+\\.\\d+)$",
+      "versioningTemplate": "semver"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Merge each update when the checks pass",
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "A new version starts a release, so take none on its first days",
+      "matchDepNames": [
+        "libghostty-vt"
+      ],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "groupName": "gradle-conventions",
+      "matchPackageNames": [
+        "com.eygraber.conventions{/,}**"
+      ],
+      "registryUrls": [
+        "https://repo.maven.apache.org/maven2/"
+      ]
+    },
+    {
+      "groupName": "gradle-develocity-plugin",
+      "matchPackageNames": [
+        "com.gradle.develocity{/,}**"
+      ],
+      "registryUrls": [
+        "https://plugins.gradle.org/m2"
+      ]
+    },
+    {
+      "matchDatasources": [
+        "maven"
+      ],
+      "matchDepTypes": [
+        "dependencies"
+      ],
+      "registryUrls": [
+        "https://repo.maven.apache.org/maven2/",
+        "https://dl.google.com/dl/android/maven2/",
+        "https://plugins.gradle.org/m2"
+      ]
+    }
+  ]
+}

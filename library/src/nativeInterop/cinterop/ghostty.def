@@ -1,0 +1,5 @@
+headers = gvt_terminal.h
+headerFilter = gvt_terminal.h
+package = com.eygraber.ghostty.vt.cinterop
+compilerOpts = -DGHOSTTY_STATIC -O2
+staticLibraries = libghostty-vt-fat.a
