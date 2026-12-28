@@ -3,16 +3,17 @@
 
 /* The machine-dependent part of jni.h for each desktop target. The JDK of the build has it only for its own platform. */
 
+/* The jni.h of JDK 25 has the same empty definition. No 64-bit Windows target has a calling convention to name. */
+#define JNICALL
+
 #ifdef _WIN32
 #define JNIEXPORT __declspec(dllexport)
 #define JNIIMPORT __declspec(dllimport)
-#define JNICALL __stdcall
 typedef int jint;
 typedef long long jlong;
 #else
 #define JNIEXPORT __attribute__((visibility("default")))
 #define JNIIMPORT __attribute__((visibility("default")))
-#define JNICALL
 typedef int jint;
 #ifdef _LP64
 typedef long jlong;

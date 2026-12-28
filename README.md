@@ -61,6 +61,19 @@ GhosttyVt.openTerminal(
 [Renovate] updates libghostty-vt, and a merged update of it starts a release. The build checks the signature of each
 file that it downloads from Ghostty and Zig.
 
+## Development
+
+The build downloads Ghostty and Zig, so it needs neither on the machine. It needs the Android SDK, and macOS for iOS.
+
+| Command                                  | What it checks                                         |
+|------------------------------------------|--------------------------------------------------------|
+| `./gradlew :library:jvmTest`             | The API and the engine with the natives of the machine |
+| `./gradlew iosSimulatorArm64Test`        | The API on an iOS simulator                            |
+| `./gradlew pixel2Api35AndroidDeviceTest` | The API on an Android emulator that Gradle manages     |
+
+`assemble` builds the natives of each desktop platform on one machine. The checks of a pull request then run the tests
+with them on Linux, macOS, and Windows, on arm64 and x64.
+
 ## License
 
 This project has the MIT license. The compiled library contains code with other licenses, which are in [licenses]. An

@@ -41,8 +41,8 @@ public object GhosttyVt {
 }
 
 internal fun requireGrid(columns: Int, rows: Int) {
-  require(columns in GRID_RANGE) { "columns must be in $GRID_RANGE, but it is $columns" }
-  require(rows in GRID_RANGE) { "rows must be in $GRID_RANGE, but it is $rows" }
+  require(columns in gridRange) { "columns must be in $gridRange, but it is $columns" }
+  require(rows in gridRange) { "rows must be in $gridRange, but it is $rows" }
 }
 
-private val GRID_RANGE = 1..0xFFFF
+private val gridRange = 1..0xFFFF

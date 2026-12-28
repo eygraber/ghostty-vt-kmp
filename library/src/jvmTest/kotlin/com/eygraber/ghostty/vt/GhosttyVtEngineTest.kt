@@ -25,7 +25,15 @@ class GhosttyVtEngineTest {
       assertEquals(HELLO, hello.type)
       assertEquals(GhosttyVt.snapshotFormat, hello.payload.le().getShort(0).toInt())
 
-      engine.send(START, buffer(12).putShort(40).putShort(10).putShort(8).putShort(16).putInt(10_000))
+      engine.send(
+        START,
+        buffer(12)
+          .putShort(40)
+          .putShort(10)
+          .putShort(8)
+          .putShort(16)
+          .putInt(10_000),
+      )
       output.encodeToByteArray().asList().chunked(4_096).forEach { engine.send(WRITE, it.toByteArray()) }
       val title = engine.read()
       assertEquals(TITLE, title.type)
@@ -56,7 +64,7 @@ class GhosttyVtEngineTest {
     engine().use { engine ->
       assertEquals(HELLO, engine.read().type)
       engine.send(UNKNOWN)
-      assertNotEquals(0, engine.exitCode())
+      assertNotEquals(illegal = 0, actual = engine.exitCode())
     }
   }
 

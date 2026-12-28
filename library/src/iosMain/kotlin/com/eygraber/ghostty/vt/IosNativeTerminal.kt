@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalForeignApi::class)
+
 package com.eygraber.ghostty.vt
 
 import com.eygraber.ghostty.vt.cinterop.GvtTerminal
@@ -41,6 +43,7 @@ import com.eygraber.ghostty.vt.cinterop.gvt_terminal_take_replies
 import com.eygraber.ghostty.vt.cinterop.gvt_terminal_track_continuation
 import com.eygraber.ghostty.vt.cinterop.gvt_terminal_write
 import kotlinx.cinterop.CPointer
+import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.UByteVar
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.convert
@@ -114,7 +117,7 @@ private class IosNativeTerminal(
     check(length >= IMAGE_HEADER_SIZE) { "Could not read the terminal image" }
     val data = checkNotNull(gvt_terminal_output(terminal)) { "Could not read the terminal image" }
     val header = PointerFrameBytes(data)
-    val generation = (header.i32(IMAGE_GENERATION_HIGH_OFFSET).toLong() shl WORD_BITS) or
+    val generation = header.i32(IMAGE_GENERATION_HIGH_OFFSET).toLong() shl WORD_BITS or
       (header.i32(0).toLong() and LOW_WORD_MASK)
     return GhosttyVtImage(
       generation = generation,

@@ -31,7 +31,7 @@ private fun ByteArray.i32(offset: Int): Int = littleEndian(offset = offset, size
 private fun ByteArray.littleEndian(offset: Int, size: Int): Long {
   var value = 0L
   for(index in size - 1 downTo 0) {
-    value = (value shl Byte.SIZE_BITS) or (this[offset + index].toLong() and BYTE_MASK)
+    value = value shl Byte.SIZE_BITS or (this[offset + index].toLong() and BYTE_MASK)
   }
   return value
 }

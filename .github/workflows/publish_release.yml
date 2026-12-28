@@ -38,6 +38,9 @@ jobs:
         with:
           gradle-version: wrapper
 
+      - name: Install the NDK
+        uses: ./.github/actions/install-ndk
+
       - name: Publish the artifacts
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
