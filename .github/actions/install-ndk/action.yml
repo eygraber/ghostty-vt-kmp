@@ -1,0 +1,12 @@
+name: Install the NDK
+description: Installs the default NDK of the Android Gradle plugin. It needs Java and Gradle.
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        version=$(./gradlew --quiet :library:printNdkVersion | tail -n 1)
+        echo "NDK $version"
+        yes 2>/dev/null | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$version" >/dev/null || true
+        test -f "$ANDROID_HOME/ndk/$version/source.properties"
